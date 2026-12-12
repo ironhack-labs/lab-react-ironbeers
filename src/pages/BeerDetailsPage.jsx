@@ -5,7 +5,7 @@ import { getBeer } from "../api/beers";
 
 function BeerDetailsPage() {
   // Mock initial state, to be replaced by data from the Beers API. Store the beer info retrieved from the Beers API in this state variable.
-  const [beer, setBeer] = useState({});
+  const [beer, setBeer] = useState(null);
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
 
