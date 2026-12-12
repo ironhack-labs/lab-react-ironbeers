@@ -1,15 +1,36 @@
 import { Link } from "react-router-dom";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Search from "../components/Search";
-import beersJSON from "./../assets/beers.json";
+import { getBeers } from "../api/beers";
 
 
 
 function AllBeersPage() {
   // Mock initial state, to be replaced by data from the API. Once you retrieve the list of beers from the Beers API store it in this state variable.
-  const [beers, setBeers] = useState(beersJSON);
+  const [beers, setBeers] = useState([]);
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(null)
 
+  useEffect(() => {
+    setLoading(true)
+    setError(null)
+    getBeers()
+      .then(data => setBeers(data))
+      .catch(err => setError(err))
+      .finally(() => setLoading(false))
+  }, [])
 
+    if(loading) {
+      return(
+        <p>Está cargando...</p>
+      )
+    }
+
+    if(error){
+      return(
+        <p>{error}</p>
+      )
+    }
 
   // TASKS:
   // 1. Set up an effect hook to make a request to the Beers API and get a list with all the beers.
@@ -25,9 +46,9 @@ function AllBeersPage() {
 
       <div className="d-inline-flex flex-wrap justify-content-center align-items-center w-100 p-4">
         {beers &&
-          beers.map((beer, i) => {
+          beers.map((beer) => {
             return (
-              <div key={i}>
+              <div key={beer._id}>
                 <Link to={"/beers/" + beer._id}>
                   <div className="card m-2 p-2 text-center" style={{ width: "24rem", height: "18rem" }}>
                     <div className="card-body">
