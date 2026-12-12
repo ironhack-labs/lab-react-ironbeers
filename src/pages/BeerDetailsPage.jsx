@@ -1,17 +1,40 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import beersJSON from "./../assets/beers.json";
+import { useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import { getBeer } from "../api/beers";
 
 
 function BeerDetailsPage() {
   // Mock initial state, to be replaced by data from the Beers API. Store the beer info retrieved from the Beers API in this state variable.
-  const [beer, setBeer] = useState(beersJSON[0]);
+  const [beer, setBeer] = useState({});
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(null)
 
   // React Router hook for navigation. We use it for the back button. You can leave this as it is.
   const navigate = useNavigate();
 
 
+  const { beerId } = useParams()
 
+  useEffect(() => {
+    setLoading(true)
+    setError(null)
+    getBeer(beerId)
+    .then(data => setBeer(data))
+    .catch(err => setError(err))
+    .finally(() => setLoading(false))
+  }, [beerId])
+
+  if(loading){
+    return(
+      <p>Está cargando...</p>
+    )
+  }
+
+  if(error){
+    return(
+      <p>{error.message}</p>
+    )
+  }
   // TASKS:
   // 1. Get the beer ID from the URL, using the useParams hook.
   // 2. Set up an effect hook to make a request for the beer info from the Beers API.

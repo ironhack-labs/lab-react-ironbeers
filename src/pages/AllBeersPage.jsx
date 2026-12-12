@@ -28,7 +28,7 @@ function AllBeersPage() {
 
     if(error){
       return(
-        <p>{error}</p>
+        <p>{error.message}</p>
       )
     }
 
