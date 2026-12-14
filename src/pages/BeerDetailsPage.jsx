@@ -1,14 +1,33 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import beersJSON from "./../assets/beers.json";
+import { useState, useEffect } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import axios from "axios";
 
 
 function BeerDetailsPage() {
   // Mock initial state, to be replaced by data from the Beers API. Store the beer info retrieved from the Beers API in this state variable.
-  const [beer, setBeer] = useState(beersJSON[0]);
+  const [beer, setBeer] = useState(null);
+
+  const {beerId} = useParams()
+  const navigate = useNavigate();
+
+  useEffect(
+    ()=>{
+      const fetchBeer = async ()=>{
+       try {
+         const response = await axios.get(`https://beers-api.edu.ironhack.com/beers/${beerId}`)
+         setBeer(response.data)
+       } catch (error) {
+          console.log('Error al cargar cerveza', error)
+       }
+      }
+      fetchBeer()
+    },[beerId])
+
+    if (!beer) {
+  return <p>Cargando detalles de la cerveza...</p>;}
 
   // React Router hook for navigation. We use it for the back button. You can leave this as it is.
-  const navigate = useNavigate();
+
 
 
 
