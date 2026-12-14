@@ -17,6 +17,7 @@ function AllBeersPage() {
   }
 
   useEffect(() => {
+    setLoading(true)
     setError(null)
     if(text === ""){
       getBeers()
@@ -26,14 +27,10 @@ function AllBeersPage() {
     }else{
       getSearch(text)
       .then(data => setBeers(data))
+      .catch(err => setError(err))
+      .finally(() => setLoading(false))
     }
   }, [text])
-
-    if(loading) {
-      return(
-        <p>Está cargando...</p>
-      )
-    }
 
     if(error){
       return(
@@ -53,6 +50,7 @@ function AllBeersPage() {
     <>
       <Search handleText={handleText} text={text}/>
 
+      {loading ? "Está cargando..." : 
       <div className="d-inline-flex flex-wrap justify-content-center align-items-center w-100 p-4">
         {beers &&
           beers.map((beer) => {
@@ -80,6 +78,7 @@ function AllBeersPage() {
             );
           })}
       </div>
+      }
     </>
   );
 }
