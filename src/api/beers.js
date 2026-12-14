@@ -12,6 +12,10 @@ export function createBeer(beer) {
   return api.post("/beers/new", beer).then(response => response.data)
 }
 
-export function ShowRandomBeer() {
+export function getRandomBeer() {
   return api.get("/beers/random").then(response => response.data)
+}
+
+export function getSearch(query) {
+  return api.get(`/beers/search?q=${query}`).then(response => response.data)
 }

@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import Search from "../components/Search";
-import { getBeers } from "../api/beers";
+import { getBeers} from "../api/beers";
 
 
 
@@ -10,6 +10,17 @@ function AllBeersPage() {
   const [beers, setBeers] = useState([]);
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
+  const [text, setText] = useState("")
+
+  const query = (event) => {
+    setText(...text, event.target.value)
+    console.log(text)
+  }
+
+  const handleText = (e) => {
+    setText(...text, e.target.value) 
+    console.log(text)
+  }
 
   useEffect(() => {
     setLoading(true)
@@ -42,7 +53,7 @@ function AllBeersPage() {
   // The logic and the structure for the page showing the list of beers. You can leave this as it is for now.
   return (
     <>
-      <Search />
+      <Search query={handleText}/>
 
       <div className="d-inline-flex flex-wrap justify-content-center align-items-center w-100 p-4">
         {beers &&

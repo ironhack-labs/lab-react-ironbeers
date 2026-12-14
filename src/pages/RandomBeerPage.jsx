@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ShowRandomBeer } from "../api/beers";
+import { getRandomBeer } from "../api/beers";
 
 
 function RandomBeersPage() {
@@ -16,7 +16,7 @@ function RandomBeersPage() {
   useEffect(() => {
     setLoading(true)
     setError(null)
-    ShowRandomBeer()
+    getRandomBeer()
     .then((data) => setRandomBeer(data))
     .catch(err => setError(err))
     .finally(() => setLoading(false))
