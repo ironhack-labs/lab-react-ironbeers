@@ -11,3 +11,7 @@ export function getBeer(id) {
 export function createBeer(beer) {
   return api.post("/beers/new", beer).then(response => response.data)
 }
+
+export function ShowRandomBeer() {
+  return api.get("/beers/random").then(response => response.data)
+}
