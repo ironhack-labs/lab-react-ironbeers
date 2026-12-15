@@ -1,6 +1,10 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import axios from "axios";
 
 function AddBeerPage() {
+
+  const navigate = useNavigate()
   // State variables to store the values of the form inputs. You can leave these as they are.
   const [name, setName] = useState("");
   const [tagline, setTagline] = useState("");
@@ -18,8 +22,34 @@ function AddBeerPage() {
   const handleImageUrl = (e) => setImageUrl(e.target.value);
   const handleFirstBrewed = (e) => setFirstBrewed(e.target.value);
   const handleBrewersTips = (e) => setBrewersTips(e.target.value);
-  const handleAttenuationLevel = (e) => setAttenuationLevel(e.target.value);
+  const handleAttenuationLevel = (e) => setAttenuationLevel(e.target.valueAsNumber);
   const handleContributedBy = (e) => setContributedBy(e.target.value);
+
+  function handleSubmit(event) {
+
+    event.preventDefault()
+
+    const newBeer = {
+      name: name,
+      tagLine: tagLine,
+      description: description,
+      image_url: imageUrl,
+      first_brewed: firstBrewed,
+      brewers_tips: brewersTips,
+      attenuation_level: attenuationLevel,
+      contributed_by: contributedBy
+
+    }
+
+    axios.post("https://beers-api.edu.ironhack.com/beers/new", newBeer)
+        .then((response) => {
+          console.log(response.data)
+          navigate("/beers")
+        })
+        .ctach((error) => {
+          console.log(error)
+        })
+  }
 
 
 
@@ -34,7 +64,7 @@ function AddBeerPage() {
   return (
     <>
       <div className="d-inline-flex flex-column w-100 p-4">
-        <form>
+        <form onSubmit={handleSubmit}>
           <label>Name</label>
           <input
             className="form-control mb-4"
@@ -122,7 +152,8 @@ function AddBeerPage() {
             value={contributedBy}
             onChange={handleContributedBy}
           />
-          <button className="btn btn-primary btn-round">Add Beer</button>
+          <button type= "submit" 
+                  className="btn btn-primary btn-round">Add Beer</button>
         </form>
       </div>
     </>
