@@ -30,9 +30,9 @@ function AddBeerPage() {
     event.preventDefault()
 
     const newBeer = {
-      name: name,
-      tagLine: tagLine,
-      description: description,
+      name,
+      tagline,
+      description,
       image_url: imageUrl,
       first_brewed: firstBrewed,
       brewers_tips: brewersTips,
@@ -46,7 +46,7 @@ function AddBeerPage() {
           console.log(response.data)
           navigate("/beers")
         })
-        .ctach((error) => {
+        .catch((error) => {
           console.log(error)
         })
   }
